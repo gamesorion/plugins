@@ -26,4 +26,6 @@ Add the Games Orion SDK to this game, with saves, and check it.
 
 See [what the plugin does, sends and stores](plugins/gamesorion/README.md) and the [documentation](https://console.gamesorion.com/sdk/ai-agents).
 
+The `directory` folder has the edition for Anthropic's plugin directory: the same skill without the programs.
+
 This repository holds only the finished plugin. Its files are written by our build, so changes made here are replaced by the next version.
