@@ -25,6 +25,18 @@ codex plugin add gamesorion@gamesorion
 
 It works for games that run in a browser: plain JavaScript, common web engines, Unity WebGL and Godot web builds.
 
+## Commands
+
+In Claude Code. In Codex, ask in your own words.
+
+| Command | What it does |
+| --- | --- |
+| `/gamesorion:add-sdk` | Adds the SDK to your game, or updates it |
+| `/gamesorion:check` | Checks a build the way Orion runs it, and fixes what fails |
+| `/gamesorion:upload` | Uploads the game as a private draft |
+| `/gamesorion:status` | Shows the draft, what is missing and the review |
+| `/gamesorion:submit` | Checks that everything is ready and opens the console, where you submit |
+
 ## What you need
 
 - [Node.js](https://nodejs.org) 22 or newer
@@ -35,6 +47,7 @@ It works for games that run in a browser: plain JavaScript, common web engines, 
 
 | Part | What it does |
 | --- | --- |
+| `commands/` | The commands above, as written instructions |
 | `skills/orion-sdk/SKILL.md` | Instructions for the agent: how to add the SDK, and what it must leave to you |
 | `skills/orion-sdk/scripts/orion-check.mjs` | Runs a game build in your own browser, on your computer, and lists problems |
 | `skills/orion-sdk/scripts/orion.mjs` | Signs in, uploads a draft and prepares its settings |

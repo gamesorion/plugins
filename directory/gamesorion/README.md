@@ -10,9 +10,19 @@ Publish your browser game on [Games Orion](https://www.gamesorion.com) with the 
 
 It works for games that run in a browser: plain JavaScript, common web engines, Unity WebGL and Godot web builds.
 
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `/gamesorion:add-sdk` | Adds the SDK to your game, or updates it |
+| `/gamesorion:check` | Checks a build the way Orion runs it, and fixes what fails |
+| `/gamesorion:upload` | Uploads the game as a private draft |
+| `/gamesorion:status` | Shows the draft, what is missing and the review |
+| `/gamesorion:submit` | Checks that everything is ready and opens the console, where you submit |
+
 ## What is inside
 
-One skill with written instructions. The plugin contains no programs, hooks or MCP servers, and installs nothing.
+One skill and five commands, all written instructions. The plugin contains no programs, hooks or MCP servers, and installs nothing.
 
 Two optional tools from Games Orion are separate, and you decide whether to install them:
 
