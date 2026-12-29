@@ -7663,7 +7663,7 @@ Next, in your game's folder: orion init`
 };
 async function run() {
   if (process.argv.length === 3 && process.argv[2] === "--version") {
-    say("1.5.0");
+    say("1.5.1");
     return 0;
   }
   const { values, positionals } = parseArgs({

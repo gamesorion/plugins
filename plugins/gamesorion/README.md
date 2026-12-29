@@ -1,6 +1,6 @@
 # Games Orion
 
-Publish your browser game on [Games Orion](https://www.gamesorion.com) with the help of your coding agent. The plugin teaches the agent the rules of the Orion SDK, and gives it a local checker and a command line for drafts.
+Publish your browser game on [Games Orion](https://www.gamesorion.com) with the help of your coding agent. The plugin teaches the agent the rules of the Orion SDK, and gives it a local checker and a command line for drafts. Games Orion is a product of [Xazri Studio](https://www.xazristudio.com).
 
 ## Install
 
