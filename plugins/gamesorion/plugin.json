@@ -1,0 +1,55 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gamesorion",
+  "version": "1.5.0",
+  "description": "Add the Games Orion SDK to a web game, check it and upload it as a draft.",
+  "author": {
+    "name": "Games Orion",
+    "url": "https://www.gamesorion.com"
+  },
+  "homepage": "https://console.gamesorion.com/sdk/ai-agents",
+  "repository": "https://github.com/gamesorion/plugins",
+  "keywords": [
+    "gamesorion",
+    "games orion",
+    "orion sdk",
+    "web games",
+    "html5 games",
+    "unity webgl",
+    "godot",
+    "game publishing"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Games Orion",
+        "shortDescription": "Publish web games on Orion",
+        "longDescription": "For developers who publish browser games on Games Orion. It adds the Orion SDK to a web, Unity WebGL or Godot game, runs the build on your computer the way Orion does, and lists what to fix. When you ask for it, it also signs in through your browser and uploads the game as a private draft. It needs Node.js 22 and an installed Chrome, Chromium or Edge. You review the changes, run the final SDK check and submit the game yourself in the Games Orion console.",
+        "developerName": "Games Orion",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Add the Orion SDK to a game",
+          "Check a game build on your computer",
+          "Upload a draft to Games Orion"
+        ],
+        "websiteURL": "https://www.gamesorion.com",
+        "supportURL": "https://www.gamesorion.com/help",
+        "privacyPolicyURL": "https://www.gamesorion.com/privacy",
+        "termsOfServiceURL": "https://www.gamesorion.com/terms",
+        "defaultPrompt": [
+          "Add the Games Orion SDK to this game, with saves, and check it.",
+          "Check my game's build for Games Orion and fix what fails.",
+          "Upload this game to Games Orion as a draft and tell me what is missing."
+        ],
+        "brandColor": "#0A6CFF",
+        "brandColorDark": "#4DA3FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "gamesorion",
+  "version": "1.5.0",
+  "description": "Add the Games Orion SDK to a web game, check it and upload it as a draft.",
+  "author": {
+    "name": "Games Orion",
+    "url": "https://www.gamesorion.com"
+  },
+  "homepage": "https://console.gamesorion.com/sdk/ai-agents",
+  "repository": "https://github.com/gamesorion/plugins",
+  "keywords": [
+    "gamesorion",
+    "games orion",
+    "orion sdk",
+    "web games",
+    "html5 games",
+    "unity webgl",
+    "godot",
+    "game publishing"
+  ],
+  "displayName": "Games Orion",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://console.gamesorion.com/sdk/ai-agents",
+  "supportUrl": "https://www.gamesorion.com/help",
+  "privacyPolicyUrl": "https://www.gamesorion.com/privacy",
+  "termsOfServiceUrl": "https://www.gamesorion.com/terms"
+}

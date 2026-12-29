@@ -1,0 +1,20 @@
+{
+  "name": "gamesorion",
+  "interface": {
+    "displayName": "Games Orion"
+  },
+  "plugins": [
+    {
+      "name": "gamesorion",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gamesorion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "gamesorion",
+  "description": "The official Games Orion plugin for web games.",
+  "owner": {
+    "name": "Games Orion"
+  },
+  "plugins": [
+    {
+      "name": "gamesorion",
+      "displayName": "Games Orion",
+      "description": "Add the Games Orion SDK to a web game, check it and upload it as a draft.",
+      "source": "./plugins/gamesorion"
+    }
+  ]
+}
