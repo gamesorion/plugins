@@ -5,7 +5,7 @@ description: Use the SDK in a Godot 4 web export.
 keywords: gdscript addon engine export pck threads sharedarraybuffer
 ---
 
-The `sdk` folder has an addon for Godot 4. It works in web exports. In the editor and in native apps, calls answer with `UNAVAILABLE`.
+The SDK has an addon for Godot 4. It works in web exports. In the editor and in native apps, calls answer with `UNAVAILABLE`.
 
 ## Set it up
 

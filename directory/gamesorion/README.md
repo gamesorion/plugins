@@ -18,13 +18,16 @@ It works for games that run in a browser: plain JavaScript, common web engines, 
 | `/gamesorion:check` | Reviews a build against Orion's rules, and fixes what is wrong |
 | `/gamesorion:prepare` | Makes the ZIP and writes the listing texts, ready for the console |
 
+## Before you start
+
+Download the Orion SDK, version 0.9.2, from the [documentation](https://console.gamesorion.com/sdk) and save it with your game. Claude connects it to the game. If you haven't done this yet, Claude tells you when it is needed.
+
 ## What is inside
 
 - one skill and three commands, all written instructions
-- the Orion SDK, version 0.9.2, in `skills/orion-sdk/sdk`: plain, readable JavaScript that Claude copies into your game. The plugin itself never runs it.
-- the SDK documentation for that version, in `skills/orion-sdk/docs`
+- the SDK documentation for version 0.9.2, in `skills/orion-sdk/docs`
 
-There are no hooks, MCP servers or command line tools, and nothing is downloaded or installed. When a new SDK version is out, it comes with an update of this plugin.
+The plugin has only text files and its icon. There are no scripts, hooks, MCP servers or command line tools, and it downloads and installs nothing. When a new SDK version is out, its documentation comes with an update of this plugin.
 
 ## What it reads and sends
 

@@ -26,11 +26,13 @@ For an engine or a framework, read `docs/engines.md` and the page of that engine
 
 ### 2. Add the files
 
-SDK version 0.9.2 comes with this skill, in its `sdk` folder. Nothing needs to be downloaded.
+This skill describes SDK version 0.9.2. The SDK files aren't part of it, and you don't download them.
 
-Copy `sdk/orion-sdk.js` and `sdk/services.js` unchanged to where the build puts them next to `index.html`, or import them into the bundle. TypeScript projects also need `sdk/orion-sdk.d.ts` beside them. Godot projects also use `sdk/godot`: read `docs/godot.md`. Never load the files from another site. Never edit them.
+Look in the project for `orion-sdk.js` and `services.js`. If they are missing, ask the user to download the SDK from the documentation at console.gamesorion.com/sdk and to say where they saved it. Go on with the other steps while you wait, but don't write a replacement for the SDK yourself.
 
-If the game already has the SDK, read `docs/migration.md` before you replace the files. If its version is newer than 0.9.2, keep it and tell the user.
+Copy `orion-sdk.js` and `services.js` unchanged to where the build puts them next to `index.html`, or import them into the bundle. TypeScript projects also need `orion-sdk.d.ts` beside them. Godot projects also use the `godot` folder of the SDK: read `docs/godot.md`. Never load the files from another site. Never edit them.
+
+If the game already has an older SDK, read `docs/migration.md` before you replace the files. If its version is newer than 0.9.2, keep it and tell the user.
 
 ### 3. Connect the game
 
