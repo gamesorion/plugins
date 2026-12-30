@@ -1,6 +1,6 @@
 {
   "name": "gamesorion",
-  "version": "1.8.4",
+  "version": "1.8.5",
   "description": "Add the Games Orion SDK to a web game, check it and upload it as a draft.",
   "author": {
     "name": "Xazri Studio",

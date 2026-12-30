@@ -27,7 +27,7 @@ const app = new Application();
 await app.init({ resizeTo: window, background: '#112233' });
 document.body.append(app.canvas);
 
-const hero = new Sprite(await Assets.load('hero.png'));
+const hero = new Sprite(await Assets.load(heroImageUrl));
 hero.anchor.set(0.5);
 app.stage.addChild(hero);
 app.ticker.add(({ deltaTime }) => {

@@ -18,7 +18,7 @@ import { createOrionSDK } from './orion-sdk.js';
 const sdk = createOrionSDK();
 await sdk.init();
 
-const hero = new ImageSource('hero.png');
+const hero = new ImageSource(heroImageUrl);
 const loader = new Loader([hero]);
 loader.suppressPlayButton = true;
 

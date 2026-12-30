@@ -15,7 +15,7 @@ keywords: file types extension format upload submit review checklist sdk check z
 
 Your game runs in a closed frame, so some things that work on your own site don't work on Orion:
 
-- **Use relative paths.** Your game isn't at the root of its address. `assets/a.png` works, `/assets/a.png` doesn't. In Vite, set `base: './'`.
+- **Use relative paths.** Your game isn't at the root of its address. `assets/level.json` works, `/assets/level.json` doesn't. In Vite, set `base: './'`.
 - **Put scripts and styles in the ZIP.** They can't come from another site. This includes Google Fonts: add the font files to your build.
 - **Other addresses need permission.** Images, sound, fonts and network requests to your own server work after you add its address to **Hosts** in the console's settings.
 - **There is no browser storage.** `localStorage`, cookies and IndexedDB throw an error. Use [Saves](saves.md).
@@ -40,7 +40,7 @@ A ZIP with any other file is refused, also when the file is hidden. Compressed `
 
 | What | Format | Size |
 | --- | --- | --- |
-| Icon | WebP or AVIF, 512 × 512 | 1.5 MB |
+| Game icon | WebP or AVIF, 512 × 512 | 1.5 MB |
 | Cover | WebP or AVIF, 800 × 470 | 1.5 MB |
 | Screenshots | WebP or AVIF, up to 10 per platform | 1.5 MB each |
 | Gameplay videos | MP4 or WebM, up to 10 seconds and 1080p | 10 MB each |
