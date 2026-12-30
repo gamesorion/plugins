@@ -108,4 +108,6 @@ Tell the user:
 - where the ZIP is, if you made one
 - what is left for them in the [console](https://console.gamesorion.com/apps): upload, play the preview, run the SDK check and submit
 
+If the Games Orion connection is there, `list_my_games` shows the user's teams and games, and `get_game_status` shows what a game still needs before it can be submitted. Use them when the user asks about a game in the console. If the connection isn't there, go on without it, and mention once that the user can connect Games Orion on the plugin's page.
+
 Never ask for the user's password.
