@@ -1,12 +1,12 @@
 {
   "name": "gamesorion",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "description": "Teaches Claude to add the Games Orion SDK to a web game, review the build and prepare it for upload.",
   "author": {
     "name": "Xazri Studio",
     "url": "https://www.xazristudio.com"
   },
-  "homepage": "https://console.gamesorion.com/sdk/ai-agents",
+  "homepage": "https://console.gamesorion.com/sdk",
   "repository": "https://github.com/gamesorion/plugins",
   "keywords": [
     "gamesorion",
@@ -20,7 +20,7 @@
   ],
   "displayName": "Games Orion",
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://console.gamesorion.com/sdk/ai-agents",
+  "documentationUrl": "https://console.gamesorion.com/sdk",
   "supportUrl": "https://www.gamesorion.com/help",
   "privacyPolicyUrl": "https://www.gamesorion.com/privacy",
   "termsOfServiceUrl": "https://www.gamesorion.com/terms"

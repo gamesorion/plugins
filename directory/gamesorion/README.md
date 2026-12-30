@@ -20,20 +20,15 @@ It works for games that run in a browser: plain JavaScript, common web engines, 
 
 ## What is inside
 
-One skill and three commands, all written instructions. The plugin contains no programs, hooks or MCP servers, and installs no tools.
+- one skill and three commands, all written instructions
+- the Orion SDK, version 0.9.2, in `skills/orion-sdk/sdk`: plain, readable JavaScript that Claude copies into your game. The plugin itself never runs it.
+- the SDK documentation for that version, in `skills/orion-sdk/docs`
 
-## What it downloads
-
-When you ask Claude to add the SDK, it downloads one file: the Orion SDK, version 0.9.2, from `console.gamesorion.com`. The version and its SHA-256 checksum are fixed in the skill, and Claude compares them before it unpacks the file. The SDK is plain JavaScript that becomes part of your game.
-
-```text
-https://console.gamesorion.com/sdk/releases/0.9.2/orion-sdk-0.9.2.zip
-SHA-256 811629ee0eb51b896048c7ac4fa011c5ac0660345b6c76f9d91a51e55b74ad97
-```
+There are no hooks, MCP servers or command line tools, and nothing is downloaded or installed. When a new SDK version is out, it comes with an update of this plugin.
 
 ## What it reads and sends
 
-Claude reads the public SDK documentation at `console.gamesorion.com`. The plugin sends and stores nothing, and needs no account. See the [privacy policy](https://www.gamesorion.com/privacy).
+Claude reads your game's code and the files in this plugin. The plugin sends and stores nothing, connects to no server and needs no account. A game that uses the SDK talks to Games Orion only while someone plays it there. See the [privacy policy](https://www.gamesorion.com/privacy).
 
 ## What it can't do
 
@@ -41,6 +36,5 @@ It can't run your game on Orion, upload it, submit it for review or publish it. 
 
 ## If something doesn't work
 
-- The checksum differs: don't use the file. Download the SDK from the [documentation](https://console.gamesorion.com/sdk) yourself, and tell us.
 - The game shows an SDK error: give Claude its code, for example `RATE_LIMITED`.
 - Anything else: [support](https://www.gamesorion.com/help) and [documentation](https://console.gamesorion.com/sdk).

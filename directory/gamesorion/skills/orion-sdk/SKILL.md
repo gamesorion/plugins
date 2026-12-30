@@ -7,7 +7,7 @@ description: Add the Games Orion SDK to a web game, or fix, update and review an
 
 Connect a browser game to Games Orion and review the build before the user uploads it.
 
-The documentation at https://console.gamesorion.com/sdk/llms.txt lists every page as Markdown. Use the pages as a reference for method names, limits and error codes, and read only the ones the task needs. Don't write SDK calls from memory: names from other portals' SDKs often don't exist here. This skill decides what you do. If a page describes a separate tool, don't install or run it.
+The documentation is in this skill's `docs` folder. `docs/index.md` lists every page. Use the pages for method names, limits and error codes, and read only the ones the task needs. Don't write SDK calls from memory: names from other portals' SDKs often don't exist here.
 
 ## Workflow
 
@@ -22,23 +22,15 @@ Find these places in the code before you change anything:
 - how it saves, if it does
 - absolute paths such as `/assets/…`, and anything loaded from other sites, such as web fonts: neither works on Orion
 
-For an engine or a framework, read the `engines` page and the page of that engine too. It says what must be changed or switched off, and which engines can't run on Orion.
+For an engine or a framework, read `docs/engines.md` and the page of that engine too. It says what must be changed or switched off, and which engines can't run on Orion.
 
 ### 2. Add the files
 
-Use SDK version 0.9.2. Its ZIP is https://console.gamesorion.com/sdk/releases/0.9.2/orion-sdk-0.9.2.zip, and its SHA-256 checksum is:
+SDK version 0.9.2 comes with this skill, in its `sdk` folder. Nothing needs to be downloaded.
 
-```text
-811629ee0eb51b896048c7ac4fa011c5ac0660345b6c76f9d91a51e55b74ad97
-```
+Copy `sdk/orion-sdk.js` and `sdk/services.js` unchanged to where the build puts them next to `index.html`, or import them into the bundle. TypeScript projects also need `sdk/orion-sdk.d.ts` beside them. Godot projects also use `sdk/godot`: read `docs/godot.md`. Never load the files from another site. Never edit them.
 
-Tell the user that you will download it, then compare the checksum before you unpack it. If it differs, stop, delete the file and tell the user.
-
-Copy `orion-sdk.js` and `services.js` unchanged to where the build puts them next to `index.html`, or import them into the bundle. TypeScript projects also need `orion-sdk.d.ts` beside them. Never load them from another site. Never edit them.
-
-If the documentation names a newer version, don't download it. Tell the user, who can get it from the documentation or update this plugin.
-
-If the game already has the SDK, read the `migration` page before you replace the files.
+If the game already has the SDK, read `docs/migration.md` before you replace the files. If its version is newer than 0.9.2, keep it and tell the user.
 
 ### 3. Connect the game
 
@@ -66,12 +58,12 @@ Rules that games get wrong most often:
 - Call `gameplay.start()` when play really begins, not together with `ready()`. Call `gameplay.stop()` on every way out of a round. Not per frame.
 - `onPause` must stop the simulation, timers **and** sound. Don't unpause a game that the player paused.
 - The game must also start when `init()` fails, for example on the developer's own computer. Catch the error, continue without Orion, and make every later SDK call harmless.
-- An SDK error must never stop the game. Catch it, and look its `code` up on the `errors` page.
+- An SDK error must never stop the game. Catch it, and look its `code` up in `docs/errors.md`.
 - Check `context.capabilities` before you show a feature. Most players are guests.
 
 ### 4. Saves
 
-If the game saves progress, use `sdk.data`. It works like `localStorage` with text values, but wait for `sdk.data.ready()` before the first read or write. In Orion's frame, `localStorage`, cookies and IndexedDB throw, so guard every use of them. For a game that already stores progress in `localStorage`, keep the same keys and formats, and keep `localStorage` as the fallback outside Orion. The same goes for a game that uses IndexedDB. Save with `setItem()` as often as the game likes, but call `flush()` only at important moments, such as the end of a level: there is a limit on saves. Read the `saves` page.
+If the game saves progress, use `sdk.data`. It works like `localStorage` with text values, but wait for `sdk.data.ready()` before the first read or write. In Orion's frame, `localStorage`, cookies and IndexedDB throw, so guard every use of them. For a game that already stores progress in `localStorage`, keep the same keys and formats, and keep `localStorage` as the fallback outside Orion. The same goes for a game that uses IndexedDB. Save with `setItem()` as often as the game likes, but call `flush()` only at important moments, such as the end of a level: there is a limit on saves. Read `docs/saves.md`.
 
 ### 5. Other features
 
@@ -83,13 +75,13 @@ Build the game with the project's own build command, then read the result. Nothi
 
 1. `index.html` is at the root of the build, with `orion-sdk.js` and `services.js` next to it or in the bundle.
 2. No page, script or style loads scripts, styles or fonts from another site, and no path starts with `/`.
-3. Every file type and size is one that the `publishing` page accepts. The ZIP is at most 50 MB.
+3. Every file type and size is one that `docs/publishing.md` accepts. The ZIP is at most 50 MB.
 4. Follow the code from start to end: `init()`, one `ready()` when the first screen is drawn, `gameplay.start()` when a round begins, and `gameplay.stop()` on every way out of it.
 5. `onPause` stops the simulation, the timers and the sound.
 6. Every SDK call handles its errors, and the game starts when `init()` fails.
 7. If the game saves, the first read waits for `sdk.data.ready()`, and nothing uses browser storage without a guard.
 
-Fix the cause of every problem in the game itself, then build and check again. If the user shares an error from Orion, look its code up on the `errors` page and fix the cause.
+Fix the cause of every problem in the game itself, then build and check again. If the user shares an error from Orion, look its code up in `docs/errors.md` and fix the cause.
 
 Never make a check pass by calling SDK methods where nothing happened, such as `gameplay.start()` at load or `ready()` before the first screen. A person reviews the game, and players would see a broken one.
 
@@ -101,7 +93,7 @@ This is a review of the files. It doesn't show how the game runs on Orion, so sa
 
 1. Make a ZIP of the build, with `index.html` at its root and not inside a folder.
 2. Write the listing texts from the game itself: a description and how to play. Ask the user for what you can't know, such as the age rating. Don't invent claims.
-3. List the pictures and videos that are still missing, with the formats and sizes from the `publishing` page.
+3. List the pictures and videos that are still missing, with the formats and sizes from `docs/publishing.md`.
 
 The user uploads the ZIP and the texts in the [console](https://console.gamesorion.com/apps), plays the SDK check there and submits the game. Never do these for them, also when you can control a browser.
 
