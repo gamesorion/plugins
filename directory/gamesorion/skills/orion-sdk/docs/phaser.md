@@ -45,7 +45,7 @@ class Play extends Phaser.Scene {
   create() {
     sdk.gameplay.start();
     const best = Number(sdk.data.getItem('best') ?? 0);
-    this.add.text(20, 20, `Best: ${best}`);
+    this.add.text(20, 20, 'Best: ' + best);
     this.time.delayedCall(3000, () => this.finish(best + 1));
   }
 

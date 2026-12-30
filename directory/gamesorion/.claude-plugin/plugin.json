@@ -1,6 +1,6 @@
 {
   "name": "gamesorion",
-  "version": "1.8.5",
+  "version": "1.8.6",
   "description": "Teaches Claude to add the Games Orion SDK to a web game, review the build and prepare it for upload.",
   "author": {
     "name": "Xazri Studio",

@@ -4,7 +4,7 @@ argument-hint: "[build folder]"
 disable-model-invocation: true
 ---
 
-Review this game's build for Games Orion. The build folder is: $ARGUMENTS
+Review this game's build for Games Orion. The user can name the build folder after the command.
 
 If no folder is named, find it in the project, and build the game first when the build is missing or older than the code.
 

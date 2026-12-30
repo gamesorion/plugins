@@ -27,7 +27,7 @@ Download the Orion SDK, version 0.9.2, from the [documentation](https://console.
 - one skill and three commands, all written instructions
 - the SDK documentation for version 0.9.2, in `skills/orion-sdk/docs`
 
-The plugin is written instructions only. There are no scripts, hooks, MCP servers or command line tools, and it downloads and installs nothing. When a new SDK version is out, its documentation comes with an update of this plugin.
+The plugin is written instructions only and runs nothing by itself. When a new SDK version is out, its documentation comes with an update of this plugin.
 
 ## What it reads and sends
 

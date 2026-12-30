@@ -4,7 +4,7 @@ argument-hint: "[build folder]"
 disable-model-invocation: true
 ---
 
-Prepare this game for the Games Orion console. The build folder is: $ARGUMENTS
+Prepare this game for the Games Orion console. The user can name the build folder after the command.
 
 If no folder is named, find it in the project.
 

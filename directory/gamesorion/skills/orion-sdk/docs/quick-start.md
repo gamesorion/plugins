@@ -1,13 +1,13 @@
 ---
 title: Quick start
 group: Get started
-description: From download to a game that passes the SDK check.
-keywords: install setup hello world tutorial import begin
+description: From the first file to a game that passes the SDK check.
+keywords: setup hello world tutorial import begin
 ---
 
 ## Before you start
 
-You need a game that runs in a browser and an application in the [developer console](https://console.gamesorion.com/apps). You don't need npm, an API key or a server.
+You need a game that runs in a browser and an application in the [developer console](https://console.gamesorion.com/apps). You don't need a server.
 
 ## 1. Add the files
 

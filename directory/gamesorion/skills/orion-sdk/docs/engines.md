@@ -19,10 +19,10 @@ Orion runs any game that is a web page: HTML, JavaScript and WebAssembly. The SD
 | Engine | Status | Tested version |
 | --- | --- | --- |
 | [Phaser](phaser.md) | Tested | 4.3.0 and 3.90.0 |
-| [PixiJS](pixijs.md) | Tested, with a change | 8.24.0 and 7.4.3 |
+| PixiJS | Tested, with a change | 8.24.0 and 7.4.3 |
 | [Three.js](threejs.md) | Tested | 0.188.0 |
 | [React Three Fiber](threejs.md#react-three-fiber) | Tested | 9.8.2 |
-| [Babylon.js](babylonjs.md) | Tested | 9.40.0 |
+| Babylon.js | Tested | 9.40.0 |
 | [PlayCanvas](playcanvas.md) | Tested | 2.25.0 |
 | [Excalibur](javascript-engines.md) | Tested | 1.0.1 |
 | [KAPLAY](javascript-engines.md) | Tested | 3001.0.19 |
@@ -39,18 +39,20 @@ Orion runs any game that is a web page: HTML, JavaScript and WebAssembly. The SD
 
 A game without an engine works too. Start with the [quick start](quick-start.md).
 
+PixiJS, Babylon.js and Defold have their own pages in the documentation online. For PixiJS and Defold, ask the user to open the page and to give you its steps, because the game needs a change that is only described there.
+
 ## Engines with an editor or a compiler
 
 | Engine | Status | What to know |
 | --- | --- | --- |
 | [Unity](unity.md) | Tested | 6000.7, with Decompression Fallback on and Data Caching off |
 | [Godot](godot.md) | Tested | 4.8, exported without threads |
-| [Defold](defold.md) | Tested, with a change | 1.14.2. `html5.run()` needs one change after each export |
+| Defold | Tested, with a change | 1.14.2. `html5.run()` needs one change after each export |
 | LÖVE | Tested, with a change | 11 through love.js 11.4.1. See [below](#love) |
 | Cocos Creator | Not tested | Use a web build |
 | Construct 3 | Not tested | Switch **Use worker** off, so the game and the SDK share one page |
 | GameMaker | Not tested | Use an HTML5 build with `index.html` at the root of the ZIP |
-| GDevelop | Not tested | It draws with PixiJS, so expect the same [change](pixijs.md) |
+| GDevelop | Not tested | It draws with PixiJS, so expect the same change |
 | PlayCanvas Editor | Not tested | Download the build as a ZIP. The engine itself is tested |
 | Bevy | Not tested | Build for WebAssembly without threads |
 | Haxe: HaxeFlixel, OpenFL, Heaps | Not tested | Use the HTML5 or JavaScript target |
@@ -90,7 +92,7 @@ Orion shows games in a sandbox, so a game can't touch the player's account or ot
 | Threads, `SharedArrayBuffer` | Not available | Export without threads |
 | `localStorage`, IndexedDB, cookies | Blocked | Save with the SDK. See [Saves](saves.md) |
 | Workers | Work from a `blob:` address, not from a file | Load the code, then start the worker from a `Blob` |
-| Service workers, installing as an app | Not available | Switch progressive web app options off |
+| Service workers, offline apps | Not available | Switch progressive web app options off |
 | Other sites | Blocked, unless you allow them in the [settings](settings.md) | Put engine files, fonts and sounds in the ZIP |
 | Addresses | The game isn't at the root of a site | Use relative paths. In Vite, set `base: './'` |
 | Sound | Starts after the player's first tap | The same as on every website |

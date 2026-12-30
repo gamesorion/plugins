@@ -19,7 +19,7 @@ The ZIP contains a file that isn't in the [list of file types](publishing.md#fil
 
 ## "unsafe-eval" or "EvalError"
 
-The engine creates code while it runs, which is blocked. [PixiJS](pixijs.md) has a version without this. For others, see [All engines](engines.md).
+The engine creates code while it runs, which is blocked. PixiJS has a version without this. For others, see [All engines](engines.md).
 
 ## "SharedArrayBuffer" or "Cross-Origin Isolation"
 
