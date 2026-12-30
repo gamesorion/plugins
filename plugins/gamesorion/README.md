@@ -41,7 +41,7 @@ In Claude Code. In Codex, ask in your own words.
 
 - [Node.js](https://nodejs.org) 22 or newer
 - Chrome, Chromium or Edge, for the checker
-- A free [developer account](https://console.gamesorion.com), only to upload a draft
+- A free [developer account](https://console.gamesorion.com), to see your games and to upload a draft
 
 ## What is inside
 
@@ -51,12 +51,14 @@ In Claude Code. In Codex, ask in your own words.
 | `skills/orion-sdk/SKILL.md` | Instructions for the agent: how to add the SDK, and what it must leave to you |
 | `skills/orion-sdk/scripts/orion-check.mjs` | Runs a game build in your own browser, on your computer, and lists problems |
 | `skills/orion-sdk/scripts/orion.mjs` | Signs in, uploads a draft and prepares its settings |
+| `mcp.json` | The address of our MCP server, `console.gamesorion.com/mcp`: your teams and games, and the documentation |
 
-The plugin has no hooks, no MCP server and no background process. It installs no packages.
+The plugin has no hooks and no background process. It installs no packages.
 
 ## What it reads, sends and stores
 
 - **Documentation:** the agent reads the public SDK pages at `console.gamesorion.com`, and downloads the SDK files from there into your game.
+- **MCP server:** you sign in with Games Orion and allow the access in the console. The agent can then see your username, teams and games, and what a draft still misses, and search the documentation. It can't change anything. It sends only the search words, or the name of a page or number of a game. The access lasts 30 days, and you can end it in the console under Access tokens.
 - **Checker:** it serves your build on `127.0.0.1` and opens it in a new temporary browser profile, which it deletes afterwards. It doesn't upload anything. Your game can still load the external addresses that you allow with `--host`.
 - **Command line:** it sends data only to `console.gamesorion.com` and the storage address that the console gives it for uploads, and only when you ask to sign in or upload. It sends the game build, its pictures and videos, and the contents of `orion.json`.
 - **Sign-in:** you allow the access yourself in your browser. The access token lasts 30 days and is stored on your computer in `~/.config/orion/credentials.json` (in `%APPDATA%\orion` on Windows), readable only by you. `orion.mjs logout` removes it. The plugin never asks for your password.

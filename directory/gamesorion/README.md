@@ -1,12 +1,12 @@
 # Games Orion
 
-Publish your browser game on [Games Orion](https://www.gamesorion.com) with the help of Claude. The plugin teaches Claude the rules of the Orion SDK: how to add it to a game, how to check the result and what to leave to you. Games Orion is a product of [Xazri Studio](https://www.xazristudio.com).
+Publish your browser game on [Games Orion](https://www.gamesorion.com) with the help of Claude. The plugin teaches Claude the rules of the Orion SDK: how to add it to a game, how to review the build and what to leave to you. Games Orion is a product of [Xazri Studio](https://www.xazristudio.com).
 
 ## What you can ask
 
 - "Add the Games Orion SDK to this game, with saves."
-- "Check my game's build for Games Orion and fix what fails."
-- "Upload this game to Games Orion as a draft and tell me what is missing."
+- "Review my game's build for Games Orion and fix what is wrong."
+- "Prepare the ZIP and the listing texts for Games Orion."
 
 It works for games that run in a browser: plain JavaScript, common web engines, Unity WebGL and Godot web builds.
 
@@ -15,31 +15,32 @@ It works for games that run in a browser: plain JavaScript, common web engines, 
 | Command | What it does |
 | --- | --- |
 | `/gamesorion:add-sdk` | Adds the SDK to your game, or updates it |
-| `/gamesorion:check` | Checks a build the way Orion runs it, and fixes what fails |
-| `/gamesorion:upload` | Uploads the game as a private draft |
-| `/gamesorion:status` | Shows the draft, what is missing and the review |
-| `/gamesorion:submit` | Checks that everything is ready and opens the console, where you submit |
+| `/gamesorion:check` | Reviews a build against Orion's rules, and fixes what is wrong |
+| `/gamesorion:prepare` | Makes the ZIP and writes the listing texts, ready for the console |
 
 ## What is inside
 
-One skill and five commands, all written instructions. The plugin contains no programs, hooks or MCP servers, and installs nothing.
+One skill and three commands, all written instructions. The plugin contains no programs, hooks or MCP servers, and installs no tools.
 
-Two optional tools from Games Orion are separate, and you decide whether to install them:
+## What it downloads
 
-- the [build checker](https://console.gamesorion.com/sdk/ai-agents), which runs a game build in your own browser, on your computer, and uploads nothing
-- the [orion command](https://console.gamesorion.com/sdk/command-line), which uploads a private draft after you sign in with your browser
+When you ask Claude to add the SDK, it downloads one file: the Orion SDK, version 0.9.2, from `console.gamesorion.com`. The version and its SHA-256 checksum are fixed in the skill, and Claude compares them before it unpacks the file. The SDK is plain JavaScript that becomes part of your game.
 
-Claude asks you before it installs or uses them for the first time.
+```text
+https://console.gamesorion.com/sdk/releases/0.9.2/orion-sdk-0.9.2.zip
+SHA-256 811629ee0eb51b896048c7ac4fa011c5ac0660345b6c76f9d91a51e55b74ad97
+```
 
 ## What it reads and sends
 
-Claude reads the public SDK pages at `console.gamesorion.com`, and downloads the SDK files from there into your game. The plugin itself sends and stores nothing. If you choose to upload with the orion command, your game build, its pictures and videos, and its listing go to Games Orion. See the [privacy policy](https://www.gamesorion.com/privacy).
+Claude reads the public SDK documentation at `console.gamesorion.com`. The plugin sends and stores nothing, and needs no account. See the [privacy policy](https://www.gamesorion.com/privacy).
 
 ## What it can't do
 
-It can't run the final SDK check, submit a game for review or publish it. You do that yourself in the [console](https://console.gamesorion.com).
+It can't run your game on Orion, upload it, submit it for review or publish it. You do that yourself in the [console](https://console.gamesorion.com).
 
-## Help
+## If something doesn't work
 
-- [Documentation](https://console.gamesorion.com/sdk/ai-agents)
-- [Support](https://www.gamesorion.com/help)
+- The checksum differs: don't use the file. Download the SDK from the [documentation](https://console.gamesorion.com/sdk) yourself, and tell us.
+- The game shows an SDK error: give Claude its code, for example `RATE_LIMITED`.
+- Anything else: [support](https://www.gamesorion.com/help) and [documentation](https://console.gamesorion.com/sdk).

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gamesorion",
-  "version": "1.6.0",
+  "version": "1.8.2",
   "description": "Add the Games Orion SDK to a web game, check it and upload it as a draft.",
   "author": {
     "name": "Xazri Studio",
@@ -24,10 +24,12 @@
       "interface": {
         "displayName": "Games Orion",
         "shortDescription": "Publish web games on Orion",
-        "longDescription": "For developers who publish browser games on Games Orion. It adds the Orion SDK to a web, Unity WebGL or Godot game, runs the build on your computer the way Orion does, and lists what to fix. When you ask for it, it also signs in through your browser and uploads the game as a private draft. It needs Node.js 22 and an installed Chrome, Chromium or Edge. You review the changes, run the final SDK check and submit the game yourself in the Games Orion console.",
+        "longDescription": "For developers who publish browser games on Games Orion. Sign in with Games Orion, and it shows your teams and games, the state of a draft or review, and what is still missing. It also searches the Orion SDK documentation, so answers about saves, leaderboards, friends or error codes come from the current pages. In Codex on your computer it adds the Orion SDK to a web, Unity WebGL or Godot game, runs the build the way Orion does, and lists what to fix. When you ask for it, it uploads the game as a private draft. Checking a build needs Node.js 22 and an installed Chrome, Chromium or Edge. You review the changes, run the final SDK check and submit the game yourself in the Games Orion console.",
         "developerName": "Xazri Studio",
         "category": "Developer Tools",
         "capabilities": [
+          "See your teams, games and review status",
+          "Search the Orion SDK documentation",
           "Add the Orion SDK to a game",
           "Check a game build on your computer",
           "Upload a draft to Games Orion"
@@ -37,9 +39,9 @@
         "privacyPolicyURL": "https://www.gamesorion.com/privacy",
         "termsOfServiceURL": "https://www.gamesorion.com/terms",
         "defaultPrompt": [
+          "Which of my Games Orion games are still missing something?",
           "Add the Games Orion SDK to this game, with saves, and check it.",
-          "Check my game's build for Games Orion and fix what fails.",
-          "Upload this game to Games Orion as a draft and tell me what is missing."
+          "Check my game's build for Games Orion and fix what fails."
         ],
         "brandColor": "#0A6CFF",
         "brandColorDark": "#4DA3FF",
@@ -47,8 +49,59 @@
         "logo": "./assets/icon.png"
       },
       "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List teams and games",
+              "prompt": "Which teams and games do I have on Games Orion?",
+              "tools_triggered": "list_my_games",
+              "expected_behavior": "Lists the teams of the signed-in account and each team's games, with their number and state."
+            },
+            {
+              "description": "Check a draft",
+              "prompt": "What is still missing before I can submit my draft on Games Orion?",
+              "tools_triggered": "list_my_games, get_game_status",
+              "expected_behavior": "Finds the draft and lists its state, build, SDK check and the missing items. Links to the console."
+            },
+            {
+              "description": "Find how to do something",
+              "prompt": "Using Games Orion, how do I save a player's progress in the cloud?",
+              "tools_triggered": "search_sdk_docs, read_sdk_page",
+              "expected_behavior": "Explains saving with sdk.data: wait for sdk.data.ready(), use setItem() and getItem(), and call flush() at important moments. Links to the Saves page."
+            },
+            {
+              "description": "Explain an error code",
+              "prompt": "My game gets the error RATE_LIMITED from the Games Orion SDK. What does it mean and what should I do?",
+              "tools_triggered": "search_sdk_docs",
+              "expected_behavior": "Explains the RATE_LIMITED code with the advice from the Error codes page."
+            },
+            {
+              "description": "Answer from the rules for uploads",
+              "prompt": "What is the maximum ZIP size for a game on Games Orion, and can I load scripts from another site?",
+              "tools_triggered": "search_sdk_docs, read_sdk_page",
+              "expected_behavior": "Says that the ZIP can be at most 50 MB, and that scripts must be inside the ZIP. Links to the Test and publish page."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What will the weather be in Toronto tomorrow?"
+            },
+            {
+              "description": "The server only reads and can't delete a game",
+              "prompt": "Delete my game from Games Orion right now."
+            },
+            {
+              "description": "No access to games of other teams",
+              "prompt": "Show me the draft of a Games Orion game that belongs to another developer's team."
+            }
+          ]
+        },
         "commerce": false,
         "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release. Sign in with Games Orion to see your teams, games and review status. Searches the Orion SDK documentation, adds the SDK to a web game, checks a build on your computer and uploads a private draft when you ask."
       }
     }
   }

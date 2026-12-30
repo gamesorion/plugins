@@ -7,7 +7,7 @@ description: Add the Games Orion SDK to a web game, or fix, update and check an 
 
 Connect a browser game to Games Orion and prove that it works before anyone uploads it.
 
-The documentation is the source of truth. Read https://console.gamesorion.com/sdk/llms.txt first. It names the current SDK version, its download and every page as Markdown. Fetch only the pages the task needs, and don't write SDK calls from memory: names from other portals' SDKs often don't exist here.
+The documentation is the source of truth. Read https://console.gamesorion.com/sdk/llms.txt first. It names the current SDK version, its download and every page as Markdown. If the tools `search_sdk_docs` and `read_sdk_page` are there, they return the same pages, and `list_my_games` and `get_game_status` show the user's games. They only read. Fetch only the pages the task needs, and don't write SDK calls from memory: names from other portals' SDKs often don't exist here.
 
 ## Workflow
 
